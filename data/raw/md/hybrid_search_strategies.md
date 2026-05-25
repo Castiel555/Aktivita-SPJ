@@ -1,0 +1,2 @@
+# Hybrid Search Strategies
+This is a detailed document about Hybrid Search Strategies. It covers the fundamental concepts, current research trends, and practical applications in the field of Natural Language Processing and Large Language Models.

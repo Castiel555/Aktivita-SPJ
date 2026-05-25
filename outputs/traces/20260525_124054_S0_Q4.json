@@ -1,0 +1,34 @@
+{
+  "timestamp": 1779705654.5935054,
+  "question_id": "Q4",
+  "system_name": "S0",
+  "model": "llama3.2:3b",
+  "input_question": "Compare dense retrieval and BM25 in RAG systems.",
+  "retrieved_chunk_ids": [],
+  "tool_calls": [],
+  "final_json_answer": {
+    "answer": "Dense retrieval and BM25 are both used in RAG (Rank Aggregation) systems for information retrieval. Dense retrieval is a more recent approach that uses a learned embedding space to represent documents, whereas BM25 is an older algorithm that relies on term frequencies and inverse document frequency. The choice between the two depends on the specific use case and the characteristics of the data.",
+    "citations": [],
+    "confidence": 0.9,
+    "abstained": false,
+    "reasoning_trace": [
+      "S0 baseline: answered without retrieval, tools, or citations."
+    ],
+    "tool_calls": []
+  },
+  "judge_scores": {
+    "faithfulness": 0.5,
+    "relevance": 1.0,
+    "citation_correctness": 0.5,
+    "tool_correctness": 0.5,
+    "abstention_correctness": 1.0,
+    "overall_score": 0.8333333333333334,
+    "comments": "Heuristic fallback (Error: 1 validation error for JudgeEvaluation\ncitation_correctness\n  Input should be a valid number [type=float_type, input_value={'citations_match_expecte...ns_in_citations': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/float_type)"
+  },
+  "latency": 13.154247045516968,
+  "token_estimates": {
+    "input": 12,
+    "output": 99
+  },
+  "errors": []
+}

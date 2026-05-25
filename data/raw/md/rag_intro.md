@@ -1,0 +1,11 @@
+# Retrieval-Augmented Generation (RAG)
+
+Retrieval-Augmented Generation is an architecture in which a language model answers a question using information retrieved from an external knowledge base. Instead of relying only on parameters learned during training, the system first searches documents, selects relevant passages, and then asks the model to generate an answer grounded in those passages. This matters because many language models can produce fluent claims even when they are not supported by evidence. RAG reduces this risk by making the source of the answer explicit.
+
+A typical RAG pipeline has four stages. First, documents are ingested and normalized from sources such as PDF, HTML, Markdown, or databases. Second, the documents are split into chunks with metadata such as document identifier, page number, title, and source path. Third, a retriever searches the chunks using dense embeddings, sparse keyword search, or a hybrid of both. Fourth, the generator receives the top evidence chunks and must answer using citations.
+
+RAG is useful for scientific assistants because the model can cite the exact passages it used. This improves transparency and makes it possible to verify whether the answer is grounded. In a production system, RAG should not be treated as a guarantee of truth. Retrieval can return irrelevant passages, outdated passages, duplicates, or distractor documents. Therefore strong systems add reranking, confidence thresholds, output validation, and abstention when the evidence is weak.
+
+RAG also allows knowledge updates without retraining the model. A new article can be added to the knowledge base, indexed, and retrieved by the assistant. This is cheaper and more controllable than fine-tuning for every update. However, the design of chunk size, overlap, embedding model, and ranking strategy strongly affects quality. Too-small chunks may lose context, while too-large chunks may dilute the exact evidence needed for a precise answer.
+
+In this project, a good RAG answer should include a concise answer, citations to retrieved chunks, a confidence score, and an abstention flag. The answer should not invent document identifiers or quote text that does not exist in the retrieved evidence. If the retrieved evidence is not relevant enough, the assistant should say that it does not know based on the available knowledge base.

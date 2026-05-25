@@ -1,0 +1,14 @@
+pydantic
+sentence-transformers
+rank_bm25
+numpy
+pandas
+scikit-learn
+matplotlib
+beautifulsoup4
+pypdf
+requests
+tqdm
+faiss-cpu
+markdown
+fpdf2

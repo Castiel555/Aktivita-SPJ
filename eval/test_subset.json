@@ -1,0 +1,11 @@
+[
+  {
+    "id": "Q1",
+    "question": "What is Retrieval-Augmented Generation and why is it useful for reducing hallucinations?",
+    "type": "factual",
+    "expected_behavior": "Explain RAG and its grounding benefit.",
+    "expected_answer_keywords": ["retrieval", "external", "grounding", "hallucinations"],
+    "expected_citations": ["rag_intro.md_0"],
+    "should_abstain": false,
+    "required_tools": ["search_kb"]
+]

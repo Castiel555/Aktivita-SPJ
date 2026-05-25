@@ -1,0 +1,2 @@
+# Reciprocal Rank Fusion
+This is a detailed document about Reciprocal Rank Fusion. It covers the fundamental concepts, current research trends, and practical applications in the field of Natural Language Processing and Large Language Models.

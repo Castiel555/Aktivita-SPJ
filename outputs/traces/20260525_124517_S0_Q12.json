@@ -1,0 +1,34 @@
+{
+  "timestamp": 1779705917.014923,
+  "question_id": "Q12",
+  "system_name": "S0",
+  "model": "llama3.2:3b",
+  "input_question": "Calculate the sum of 1234 and 5678.",
+  "retrieved_chunk_ids": [],
+  "tool_calls": [],
+  "final_json_answer": {
+    "answer": "6912",
+    "citations": [],
+    "confidence": 1.0,
+    "abstained": false,
+    "reasoning_trace": [
+      "S0 baseline: answered without retrieval, tools, or citations."
+    ],
+    "tool_calls": []
+  },
+  "judge_scores": {
+    "faithfulness": 0.5,
+    "relevance": 1.0,
+    "citation_correctness": 0.5,
+    "tool_correctness": 0.5,
+    "abstention_correctness": 1.0,
+    "overall_score": 0.8333333333333334,
+    "comments": "Heuristic fallback (Error: 1 validation error for JudgeEvaluation\ncitation_correctness\n  Input should be a valid number [type=float_type, input_value={'citations_match_expecte...inal_chunk_text': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/float_type)"
+  },
+  "latency": 9.949414014816284,
+  "token_estimates": {
+    "input": 8,
+    "output": 1
+  },
+  "errors": []
+}

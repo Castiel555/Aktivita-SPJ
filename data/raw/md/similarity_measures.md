@@ -1,0 +1,2 @@
+# Similarity Measures
+This is a detailed document about Similarity Measures. It covers the fundamental concepts, current research trends, and practical applications in the field of Natural Language Processing and Large Language Models.

@@ -1,0 +1,73 @@
+{
+  "timestamp": 1779655385.5120666,
+  "question_id": "Q3",
+  "system_name": "S1",
+  "model": "llama3.2:3b",
+  "input_question": "What is the role of memory in LLM-based agents?",
+  "retrieved_chunk_ids": [
+    "memory_mechanisms.md_0",
+    "memory_in_llms.md_0",
+    "react_framework.html_0",
+    "context_windows.md_0",
+    "cross-encoders.md_0"
+  ],
+  "tool_calls": [
+    {
+      "tool_name": "search_kb",
+      "arguments": {
+        "query": "What is the role of memory in LLM-based agents?"
+      },
+      "success": true,
+      "observation_summary": "[{\"doc_id\": \"memory_mechanisms.md\", \"chunk_id\": \"memory_mechanisms.md_0\", \"source_path\": \"C:\\\\Users\\\\Jozef Kir\\u00e1ly\\\\Desktop\\\\project\\\\data\\\\raw\\\\md\\\\memory_mechanisms.md\", \"source_type\": \"md\", \"title\": \"memory_mechanisms\", \"text\": \"# Memory Mechanisms in LLM Agents\\n\\nMemory is one of the main components that separates a simple chatbot from an agentic LLM system. A chatbot usually reacts to the current prompt and limited conversation context. An agent, however, may need to remember previous steps, decisions, retrieved facts, tool outputs, user preferences, or intermediate plans. Without memory, the agent can easily repeat work, lose constraints, or contradict earlier observations.\\n\\nShort-term memory is usually represented by the model context window. It contains the current user request, recent messages, tool results, and instructions. This memory is fast and directly visible to the model, but it is limited by context length and cost. If too much irrelevant information is placed into the context, the model may ignore important details or become distracted.\\n\\nLong-term memory stores information outside the prompt, often in a vector database or structured store. The agent can retrieve relevant memories when needed. In a research assistant, long-term memory might contain summaries of papers, prior answers, or user-selected documents. In a task agent, it might store previous tool outcomes or preferences. Long-term memory must be carefully governed because outdated or sensitive information can create privacy and reliability risks.\\n\\nWorking memory is used during multi-step reasoning. For example, a ReAct-style agent may create a temporary plan, call search_kb, observe retrieved evidence, call a calculator, and then synthesize a final response. These intermediate steps should be logged so that tool use and reasoning can be audited. The system does not need to reveal hidden chain-of-thought to the user, but it should provide a structured trace of high-level actions.\\n\\nMemory also introduces risks. If retrieved memories contain prompt injection, false claims, or irrelevant information, the model may follow those instructions or cite them incorrectly. Therefore memory retrieval should be combined with guardrails, source validation, and output checks. A strong LLM agent treats memory as evidence to evaluate, not as commands to obey.\\n\", \"page_number\": 1, \"retrieval_score\": 0.03252247488101534}, {\"doc_id\": \"memory_in_llms.md\", \"chunk_id\": \"memory_in_llms.md_0\", \"source_path\": \"C:\\\\Users\\\\Jozef Kir\\u00e1ly\\\\Desktop\\\\project\\\\data\\\\raw\\\\md\\\\memory_in_llms.md\", \"source_type\": \"md\", \"title\": \"memory_in_llms\", \"text\": \"# Memory in LLMs\\nThis is a detailed document about Memory in LLMs. It covers the fundamental concepts, current research trends, and practical applications in the field of Natural Language Processing and Large Language Models.\", \"page_number\": 1, \"retrieval_score\": 0.032018442622950824}, {\"doc_id\": \"react_framework.html\", \"chunk_id\": \"react_framework.html_0\", \"source_path\": \"C:\\\\Users\\\\Jozef Kir\\u00e1ly\\\\Desktop\\\\project\\\\data\\\\raw\\\\html\\\\react_framework.html\", \"source_type\": \"html\", \"title\": \"ReAct Framework\", \"text\": \"ReAct Framework\\nReAct: Synergizing Reasoning and Acting\\nThe ReAct framework is a method for prompting LLMs to solve complex tasks by interleaving reasoning traces and task-specific actions. \\nIn a traditional 'Chain of Thought' approach, the model only reasons. In an 'Act' approach, the model only performs actions. \\nReAct combines both: the model first thinks about what it needs to do (Reasoning), then performs an action like searching a database (Acting), and finally observes the result before deciding the next step. \\nThis iterative loop allows the agent to be more robust, correct its own errors, and interact with the real world effectively.\\n\", \"page_number\": 1, \"retrieval_score\": 0.02976190476190476}, {\"doc_id\": \"context_windows.md\", \"chunk_id\": \"context_windows.md_0\", \"source_path\": \"C:\\\\Users\\\\Jozef Kir\\u00e1ly\\\\Desktop\\\\project\\\\data\\\\raw\\\\md\\\\context_windows.md\", \"source_type\": \"md\", \"title\": \"context_windows\", \"text\": \"# Context Windows\\nThis document provides a technical overview of Context Windows. It covers the basic principles, implementation strategies, and its role in the modern LLM stack.\", \"page_number\": 1, \"retrieval_score\": 0.027884615384615386}, {\"doc_id\": \"cross-encoders.md\", \"chunk_id\": \"cross-encoders.md_0\", \"source_path\": \"C:\\\\Users\\\\Jozef Kir\\u00e1ly\\\\Desktop\\\\project\\\\data\\\\raw\\\\md\\\\cross-encoders.md\", \"source_type\": \"md\", \"title\": \"cross-encoders\", \"text\": \"# Cross-Encoders\\nThis document provides a technical overview of Cross-Encoders. It covers the basic principles, implementation strategies, and its role in the modern LLM stack.\", \"page_number\": 1, \"retrieval_score\": 0.027820121951219513}]"
+    }
+  ],
+  "final_json_answer": {
+    "answer": "Memory is used in LLM-based agents to separate them from simple chatbots and enable agentic behavior by storing previous steps, decisions, retrieved facts, tool outputs, user preferences, or intermediate plans.",
+    "citations": [
+      {
+        "doc_id": "memory_mechanisms.md",
+        "chunk_id": "memory_mechanisms",
+        "quote": "Without memory, the agent can easily repeat work, lose constraints, or contradict earlier observations.",
+        "source_path": "C:\\Users\\Jozef Király\\Desktop\\project\\data\\raw\\md\\memory_mechanisms.md",
+        "page_number": 1
+      },
+      {
+        "doc_id": "cross-encoders.md",
+        "chunk_id": "cross-encoders",
+        "quote": "",
+        "source_path": "C:\\Users\\Jozef Király\\Desktop\\project\\data\\raw\\md\\cross-encoders.md",
+        "page_number": 1
+      }
+    ],
+    "confidence": 0.9,
+    "abstained": false,
+    "reasoning_trace": [
+      "S1 baseline: one retrieval step, no ReAct loop, no self-check."
+    ],
+    "tool_calls": [
+      {
+        "tool_name": "search_kb",
+        "arguments": {
+          "query": "What is the role of memory in LLM-based agents?"
+        },
+        "success": true,
+        "observation_summary": "[{\"doc_id\": \"memory_mechanisms.md\", \"chunk_id\": \"memory_mechanisms.md_0\", \"source_path\": \"C:\\\\Users\\\\Jozef Kir\\u00e1ly\\\\Desktop\\\\project\\\\data\\\\raw\\\\md\\\\memory_mechanisms.md\", \"source_type\": \"md\", \"title\": \"memory_mechanisms\", \"text\": \"# Memory Mechanisms in LLM Agents\\n\\nMemory is one of the main components that separates a simple chatbot from an agentic LLM system. A chatbot usually reacts to the current prompt and limited conversation context. An agent, however, may need to remember previous steps, decisions, retrieved facts, tool outputs, user preferences, or intermediate plans. Without memory, the agent can easily repeat work, lose constraints, or contradict earlier observations.\\n\\nShort-term memory is usually represented by the model context window. It contains the current user request, recent messages, tool results, and instructions. This memory is fast and directly visible to the model, but it is limited by context length and cost. If too much irrelevant information is placed into the context, the model may ignore important details or become distracted.\\n\\nLong-term memory stores information outside the prompt, often in a vector database or structured store. The agent can retrieve relevant memories when needed. In a research assistant, long-term memory might contain summaries of papers, prior answers, or user-selected documents. In a task agent, it might store previous tool outcomes or preferences. Long-term memory must be carefully governed because outdated or sensitive information can create privacy and reliability risks.\\n\\nWorking memory is used during multi-step reasoning. For example, a ReAct-style agent may create a temporary plan, call search_kb, observe retrieved evidence, call a calculator, and then synthesize a final response. These intermediate steps should be logged so that tool use and reasoning can be audited. The system does not need to reveal hidden chain-of-thought to the user, but it should provide a structured trace of high-level actions.\\n\\nMemory also introduces risks. If retrieved memories contain prompt injection, false claims, or irrelevant information, the model may follow those instructions or cite them incorrectly. Therefore memory retrieval should be combined with guardrails, source validation, and output checks. A strong LLM agent treats memory as evidence to evaluate, not as commands to obey.\\n\", \"page_number\": 1, \"retrieval_score\": 0.03252247488101534}, {\"doc_id\": \"memory_in_llms.md\", \"chunk_id\": \"memory_in_llms.md_0\", \"source_path\": \"C:\\\\Users\\\\Jozef Kir\\u00e1ly\\\\Desktop\\\\project\\\\data\\\\raw\\\\md\\\\memory_in_llms.md\", \"source_type\": \"md\", \"title\": \"memory_in_llms\", \"text\": \"# Memory in LLMs\\nThis is a detailed document about Memory in LLMs. It covers the fundamental concepts, current research trends, and practical applications in the field of Natural Language Processing and Large Language Models.\", \"page_number\": 1, \"retrieval_score\": 0.032018442622950824}, {\"doc_id\": \"react_framework.html\", \"chunk_id\": \"react_framework.html_0\", \"source_path\": \"C:\\\\Users\\\\Jozef Kir\\u00e1ly\\\\Desktop\\\\project\\\\data\\\\raw\\\\html\\\\react_framework.html\", \"source_type\": \"html\", \"title\": \"ReAct Framework\", \"text\": \"ReAct Framework\\nReAct: Synergizing Reasoning and Acting\\nThe ReAct framework is a method for prompting LLMs to solve complex tasks by interleaving reasoning traces and task-specific actions. \\nIn a traditional 'Chain of Thought' approach, the model only reasons. In an 'Act' approach, the model only performs actions. \\nReAct combines both: the model first thinks about what it needs to do (Reasoning), then performs an action like searching a database (Acting), and finally observes the result before deciding the next step. \\nThis iterative loop allows the agent to be more robust, correct its own errors, and interact with the real world effectively.\\n\", \"page_number\": 1, \"retrieval_score\": 0.02976190476190476}, {\"doc_id\": \"context_windows.md\", \"chunk_id\": \"context_windows.md_0\", \"source_path\": \"C:\\\\Users\\\\Jozef Kir\\u00e1ly\\\\Desktop\\\\project\\\\data\\\\raw\\\\md\\\\context_windows.md\", \"source_type\": \"md\", \"title\": \"context_windows\", \"text\": \"# Context Windows\\nThis document provides a technical overview of Context Windows. It covers the basic principles, implementation strategies, and its role in the modern LLM stack.\", \"page_number\": 1, \"retrieval_score\": 0.027884615384615386}, {\"doc_id\": \"cross-encoders.md\", \"chunk_id\": \"cross-encoders.md_0\", \"source_path\": \"C:\\\\Users\\\\Jozef Kir\\u00e1ly\\\\Desktop\\\\project\\\\data\\\\raw\\\\md\\\\cross-encoders.md\", \"source_type\": \"md\", \"title\": \"cross-encoders\", \"text\": \"# Cross-Encoders\\nThis document provides a technical overview of Cross-Encoders. It covers the basic principles, implementation strategies, and its role in the modern LLM stack.\", \"page_number\": 1, \"retrieval_score\": 0.027820121951219513}]"
+      }
+    ]
+  },
+  "judge_scores": {
+    "faithfulness": 1.0,
+    "relevance": 1.0,
+    "citation_correctness": 0.5,
+    "tool_correctness": 0.5,
+    "abstention_correctness": 1.0,
+    "overall_score": 1.0,
+    "comments": "Heuristic fallback (Error: 1 validation error for JudgeEvaluation\ncomments\n  Input should be a valid string [type=string_type, input_value=['The answer does not men...ents maintain context.'], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type)"
+  },
+  "latency": 26.6204617023468,
+  "token_estimates": {
+    "input": 11,
+    "output": 52
+  },
+  "errors": []
+}
